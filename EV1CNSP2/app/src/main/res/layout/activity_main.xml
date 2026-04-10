@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout principal usando ConstraintLayout para mantener orden y proporción -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#FFF9E1"
+    tools:context=".MainActivity">
+
+    <!-- Logo del restaurante -->
+    <ImageView
+        android:id="@+id/logoRestaurante"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/logo"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Imagen del Pastel de Choclo -->
+    <ImageView
+        android:id="@+id/imgPastel"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/pastel"
+        app:layout_constraintTop_toBottomOf="@id/logoRestaurante"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Campo para ingresar cantidad de Pastel -->
+    <EditText
+        android:id="@+id/edtCantidadPastel"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:hint="0"
+        android:inputType="number"
+        app:layout_constraintTop_toTopOf="@id/imgPastel"
+        app:layout_constraintStart_toEndOf="@id/imgPastel"
+        android:layout_marginStart="16dp" />
+
+    <!-- Subtotal del Pastel -->
+    <TextView
+        android:id="@+id/txtSubtotalPastel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Subtotal: $0"
+        app:layout_constraintTop_toBottomOf="@id/edtCantidadPastel"
+        app:layout_constraintStart_toStartOf="@id/edtCantidadPastel" />
+
+    <!-- Imagen de la Cazuela -->
+    <ImageView
+        android:id="@+id/imgCazuela"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="24dp"
+        android:src="@drawable/cazuela"
+        app:layout_constraintTop_toBottomOf="@id/imgPastel"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Campo para ingresar cantidad de Cazuela -->
+    <EditText
+        android:id="@+id/edtCantidadCazuela"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:hint="0"
+        android:inputType="number"
+        app:layout_constraintTop_toTopOf="@id/imgCazuela"
+        app:layout_constraintStart_toEndOf="@id/imgCazuela"
+        android:layout_marginStart="16dp" />
+
+    <!-- Subtotal de la Cazuela -->
+    <TextView
+        android:id="@+id/txtSubtotalCazuela"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Subtotal: $0"
+        app:layout_constraintTop_toBottomOf="@id/edtCantidadCazuela"
+        app:layout_constraintStart_toStartOf="@id/edtCantidadCazuela" />
+
+    <!-- Switch para activar/desactivar propina -->
+    <Switch
+        android:id="@+id/swPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="¿Desea agregar propina (10%)?"
+        android:thumbTint="#FF9800"
+        android:checked="true"
+        app:layout_constraintTop_toBottomOf="@id/imgCazuela"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Texto para mostrar el subtotal de comida -->
+    <TextView
+        android:id="@+id/txtComida"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Comida: $0"
+        app:layout_constraintTop_toBottomOf="@id/swPropina"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Texto para mostrar la propina -->
+    <TextView
+        android:id="@+id/txtPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Propina: $0"
+        app:layout_constraintTop_toBottomOf="@id/txtComida"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Texto para mostrar el TOTAL final -->
+    <TextView
+        android:id="@+id/txtTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#2E7D32"
+        android:text="TOTAL: $0"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/txtPropina"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
